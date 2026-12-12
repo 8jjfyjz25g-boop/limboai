@@ -430,9 +430,11 @@ String LimboUtility::get_property_hint_text(PropertyHint p_hint) const {
 		case PROPERTY_HINT_FILE_PATH: {
 			return "FILE_PATH";
 		}
+#if !defined(LIMBOAI_GDEXTENSION) || GODOT_VERSION_MINOR >= 8 // NAVTAC: builds against the Godot 4.7 API too
 		case PROPERTY_HINT_AUDIO_BUS: {
 			return "AUDIO_BUS";
 		}
+#endif
 		case PROPERTY_HINT_MAX: {
 			return "MAX";
 		}
